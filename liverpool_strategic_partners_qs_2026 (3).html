@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liverpool Strategic Partners — QS Subject Rankings 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9f8f6; color: #1a1a18; padding: 24px; font-size: 14px; }
+h1 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+.subtitle { font-size: 13px; color: #5f5e5a; margin-bottom: 6px; }
+.partner-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.ptag { font-size: 11px; padding: 3px 10px; border-radius: 12px; background: #f1efe8; border: 0.5px solid #d3d1c7; color: #5f5e5a; }
+.ptag.liv { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 500; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab { padding: 5px 14px; border: 0.5px solid #c0beb5; border-radius: 20px; font-size: 13px; cursor: pointer; background: #fff; color: #5f5e5a; transition: background 0.1s; }
+.tab.active { background: #f1efe8; color: #1a1a18; border-color: #888780; font-weight: 500; }
+.tab:hover { background: #f1efe8; }
+
+/* Tables */
+.table-wrap { border: 0.5px solid #d3d1c7; border-radius: 12px; overflow: hidden; overflow-x: auto; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { background: #f1efe8; padding: 7px 10px; text-align: center; font-weight: 500; font-size: 10px; color: #5f5e5a; border-bottom: 0.5px solid #d3d1c7; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+th.left { text-align: left; }
+td { padding: 6px 10px; border-bottom: 0.5px solid #d3d1c7; color: #1a1a18; text-align: center; white-space: nowrap; }
+td.left { text-align: left; font-size: 13px; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f9f8f6; }
+
+/* Liverpool column */
+th.liv-h { background: #1d4ed8; color: #fff; }
+.c-liv-gold { background: #2563eb22; color: #1e3a8a; font-weight: 700; border-left: 2px solid #2563eb; border-right: 2px solid #2563eb; }
+.c-liv-t50  { background: #dbeafe; color: #1e3a8a; border-left: 2px solid #2563eb; border-right: 2px solid #2563eb; }
+.c-liv      { background: #eff6ff; color: #1d4ed8; border-left: 2px solid #2563eb; border-right: 2px solid #2563eb; }
+.c-liv-low  { background: #eff6ff55; color: #3b82f6; border-left: 2px solid #2563eb; border-right: 2px solid #2563eb; }
+.c-liv-none { color: #93c5fd; font-size: 10px; border-left: 2px solid #2563eb; border-right: 2px solid #2563eb; }
+/* Other cells */
+.c-gold { background: #fac77533; color: #633806; font-weight: 600; }
+.c-t50  { background: #e1f5ee; color: #085041; }
+.c-t100 { background: #e6f1fb55; color: #185fa5; }
+.c-low  { color: #5f5e5a; }
+.c-none { color: #d3d1c7; font-size: 10px; }
+
+/* Overview partner cards */
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.pcard { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1rem 1.1rem; }
+.pcard.liv-card { border: 1.5px solid #2563eb; background: #eff6ff22; }
+.pcard-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.pcard-name.liv-name { color: #1d4ed8; }
+.pcard-full { font-size: 11px; color: #5f5e5a; margin-bottom: 10px; }
+.pcard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.pstat { text-align: center; }
+.pstat-v { font-size: 17px; font-weight: 500; color: #1a1a18; }
+.pstat-v.gold { color: #ba7517; }
+.pstat-v.blue { color: #1d4ed8; }
+.pstat-l { font-size: 10px; color: #5f5e5a; }
+
+/* Strength / weakness boxes */
+.sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.sw-box { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1rem 1.1rem; }
+.sw-box.strength { border-left: 3px solid #1d9e75; }
+.sw-box.weakness { border-left: 3px solid #e24b4a; }
+.sw-title { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.sw-title.s { color: #0f6e56; }
+.sw-title.w { color: #a32d2d; }
+.sw-item { font-size: 12px; padding: 4px 0; border-bottom: 0.5px solid #f1efe8; display: flex; justify-content: space-between; align-items: center; }
+.sw-item:last-child { border-bottom: none; }
+.sw-rank { font-size: 11px; font-weight: 500; }
+.sw-rank.s { color: #0f6e56; }
+.sw-rank.w { color: #a32d2d; }
+
+/* H2H */
+.h2h-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.h2h-card { border: 0.5px solid #d3d1c7; border-radius: 10px; padding: .8rem 1rem; background: #fff; }
+.h2h-bar { display: flex; height: 20px; border-radius: 4px; overflow: hidden; margin: 6px 0 4px; }
+.h2h-w { background: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; font-weight: 500; }
+.h2h-t { background: #b4b2a9; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+.h2h-l { background: #f09595; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; font-weight: 500; }
+.h2h-labels { display: flex; justify-content: space-between; font-size: 10px; color: #5f5e5a; }
+
+/* Filter */
+.filter-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+.filter-btn { padding: 3px 10px; border: 0.5px solid #c0beb5; border-radius: 12px; font-size: 11px; cursor: pointer; background: #fff; color: #5f5e5a; }
+.filter-btn.on { background: #f1efe8; color: #1a1a18; font-weight: 500; border-color: #888780; }
+.filter-btn:hover { background: #f1efe8; }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #5f5e5a; margin-bottom: 10px; }
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+
+/* Note banner */
+.note { background: #fff8e1; border: 0.5px solid #fac775; border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #633806; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>University of Liverpool — Strategic Partners Analysis</h1>
+  <p class="subtitle">QS World University Rankings by Subject 2026 · Liverpool vs 7 ranked strategic partners · Broad categories excluded</p>
+  <div class="partner-tags">
+    <span class="ptag liv">Liverpool ★</span>
+    <span class="ptag">XJTU — Xi'an Jiaotong University</span>
+    <span class="ptag">XJTLU — Xi'an Jiaotong-Liverpool University</span>
+    <span class="ptag">Vanderbilt University</span>
+    <span class="ptag">University of Alberta</span>
+    <span class="ptag">McMaster University</span>
+    <span class="ptag">University of Georgia</span>
+    <span class="ptag">NTHU — National Tsing Hua University</span>
+    <span class="ptag">SJTU — Shanghai Jiao Tong University</span>
+    <span class="ptag">Sumy State University</span>
+    <span class="ptag">ECUST — East China Univ. of Science & Tech.</span>
+    <span class="ptag">NIMHANS</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('overview')">Overview</div>
+    <div class="tab" onclick="show('strengths')">Strengths &amp; weaknesses</div>
+    <div class="tab" onclick="show('matrix')">Subject matrix</div>
+    <div class="tab" onclick="show('h2h')">Head-to-head</div>
+    <div class="tab" onclick="show('chart')">Chart</div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="tab-overview">
+    <div class="note">XJTLU (Xi'an Jiaotong-Liverpool University) appears in 2 subjects only — it is a young joint university founded in 2006. Sumy State University and NIMHANS each appear in 1 subject. All other partners have substantial subject coverage. Ranked comparisons are based on available data only.</div>
+    <div class="partner-grid" id="partner-grid"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left">Partner</th>
+            <th class="left">Full name</th>
+            <th>Subjects ranked</th>
+            <th>Top 10</th>
+            <th>Top 50</th>
+            <th>Top 100</th>
+            <th>Top 200</th>
+            <th>Best rank</th>
+          </tr>
+        </thead>
+        <tbody id="overview-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- STRENGTHS & WEAKNESSES -->
+  <div id="tab-strengths" style="display:none">
+    <p style="font-size:12px;color:#5f5e5a;margin-bottom:12px">Subjects where Liverpool leads or trails its strategic partners overall. Based on subjects with at least 2 partners ranked.</p>
+    <div class="sw-grid">
+      <div class="sw-box strength">
+        <div class="sw-title s">Liverpool strengths vs partners</div>
+        <div id="sw-strengths"></div>
+      </div>
+      <div class="sw-box weakness">
+        <div class="sw-title w">Liverpool weaknesses vs partners</div>
+        <div id="sw-weaknesses"></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#5f5e5a;margin-bottom:10px">Liverpool's rank in each subject, compared to available partners. Shows competitive position subject by subject.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th class="left">Subject</th>
+          <th class="liv-h">Liverpool</th>
+          <th>Partners ranked</th>
+          <th>Liverpool position</th>
+          <th>Best partner</th>
+          <th>Best partner rank</th>
+        </tr></thead>
+        <tbody id="sw-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MATRIX -->
+  <div id="tab-matrix" style="display:none">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:#fac77533;border:1px solid #fac775"></span>Best in row</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#e1f5ee"></span>Top 50</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#e6f1fb55;border:0.5px solid #b5d4f4"></span>Top 100</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#dbeafe;border:1px solid #2563eb"></span>Liverpool</span>
+    </div>
+    <div class="filter-row" id="filter-row">
+      <span style="font-size:11px;color:#5f5e5a">Show:</span>
+      <div class="filter-btn on" onclick="filterMatrix('all',this)">All subjects</div>
+      <div class="filter-btn" onclick="filterMatrix('liv_ranked',this)">Liverpool ranked</div>
+      <div class="filter-btn" onclick="filterMatrix('liv_best',this)">Liverpool leads all partners</div>
+      <div class="filter-btn" onclick="filterMatrix('partner_better',this)">Partner beats Liverpool</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead id="matrix-head"></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- H2H -->
+  <div id="tab-h2h" style="display:none">
+    <p style="font-size:12px;color:#5f5e5a;margin-bottom:10px">Liverpool vs each partner in shared subjects. Blue = Liverpool ranked higher, red = partner higher.</p>
+    <div class="h2h-grid" id="h2h-grid"></div>
+  </div>
+
+  <!-- CHART -->
+  <div id="tab-chart" style="display:none">
+    <p style="font-size:12px;color:#5f5e5a;margin-bottom:10px">Subjects per rank band for Liverpool and ranked strategic partners. Liverpool in blue.</p>
+    <div style="position:relative;width:100%;height:660px"><canvas id="main-chart"></canvas></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:#5f5e5a">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:2px;background:#ba7517;display:inline-block"></span>Top 50</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:2px;background:#378add;display:inline-block"></span>51–100</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:2px;background:#b5d4f4;display:inline-block"></span>101–200</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:12px;height:12px;border-radius:2px;background:#d3d1c7;display:inline-block"></span>201+</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const PARTNERS = [
+  {s:'Liverpool',   full:'University of Liverpool',               subj:39, top10:0,  top50:2,  top100:12, top200:32, best:11,  isLiv:true,   note:''},
+  {s:'SJTU',        full:'Shanghai Jiao Tong University',         subj:41, top10:0,  top50:14, top100:28, top200:41, best:18,  isLiv:false,  note:'China'},
+  {s:'Alberta',     full:'University of Alberta',                 subj:46, top10:0,  top50:6,  top100:22, top200:37, best:3,   isLiv:false,  note:'Canada'},
+  {s:'McMaster',    full:'McMaster University',                   subj:31, top10:0,  top50:4,  top100:5,  top200:19, best:18,  isLiv:false,  note:'Canada'},
+  {s:'Vanderbilt',  full:'Vanderbilt University',                 subj:26, top10:0,  top50:2,  top100:8,  top200:14, best:21,  isLiv:false,  note:'USA'},
+  {s:'Georgia',     full:'University of Georgia',                 subj:24, top10:0,  top50:2,  top100:6,  top200:10, best:30,  isLiv:false,  note:'USA'},
+  {s:'NTHU',        full:'National Tsing Hua University',         subj:24, top10:0,  top50:0,  top100:2,  top200:11, best:51,  isLiv:false,  note:'Taiwan'},
+  {s:'ECUST',       full:'East China Univ. of Science & Tech.',   subj:12, top10:0,  top50:0,  top100:2,  top200:3,  best:51,  isLiv:false,  note:'China'},
+  {s:'XJTU',        full:"Xi\u2019an Jiaotong University",        subj:20, top10:0,  top50:0,  top100:4,  top200:12, best:51,  isLiv:false,  note:'China'},
+  {s:'XJTLU',       full:"Xi\u2019an Jiaotong-Liverpool University",subj:2,top10:0,  top50:0,  top100:0,  top200:0,  best:551, isLiv:false,  note:'China — joint university with Liverpool'},
+  {s:'Sumy',        full:'Sumy State University',                 subj:1,  top10:0,  top50:0,  top100:0,  top200:0,  best:501, isLiv:false,  note:'Ukraine — 1 subject entry'},
+  {s:'NIMHANS',     full:'Natl Inst. Mental Health & Neuro Sci.', subj:1,  top10:0,  top50:0,  top100:0,  top200:0,  best:501, isLiv:false,  note:'India — 1 subject entry'},
+];
+
+const SHORTS = ['Liverpool','XJTU','XJTLU','McMaster','Vanderbilt','Alberta','Georgia','NTHU','SJTU','Sumy','ECUST','NIMHANS'];
+
+const matrixRaw=[
+  {sub:"Accounting & Finance","Liverpool":"101-150","XJTU":"301-375","Alberta":"101-150","Georgia":"151-200","NTHU":"251-300","SJTU":"47"},
+  {sub:"Agriculture & Forestry","Alberta":"43","Georgia":"52","SJTU":"101-150"},
+  {sub:"Anatomy & Physiology","Liverpool":"47","McMaster":"18","Vanderbilt":"51-100","Alberta":"51-100","SJTU":"51-100"},
+  {sub:"Anthropology","McMaster":"101-200","Vanderbilt":"51-100","Alberta":"101-200"},
+  {sub:"Archaeology","Liverpool":"51-100","McMaster":"201-260","Vanderbilt":"51-100","Alberta":"201-260"},
+  {sub:"Architecture","Liverpool":"101-150","XJTU":"101-150","Alberta":"201-260","SJTU":"51-100"},
+  {sub:"Art & Design","NTHU":"201-300","SJTU":"101-150"},
+  {sub:"Biological Sciences","Liverpool":"97","McMaster":"170","Vanderbilt":"111","Alberta":"125","Georgia":"201-250","NTHU":"251-300","SJTU":"67","XJTU":"351-400","ECUST":"451-500"},
+  {sub:"Business & Management Studies","Liverpool":"141","Alberta":"131","McMaster":"251-300","Georgia":"151-200","XJTU":"351-400","NTHU":"201-250","SJTU":"46","Vanderbilt":"501-550"},
+  {sub:"Chemistry","Liverpool":"95","Alberta":"95","McMaster":"201-250","Georgia":"401-450","NTHU":"169","XJTU":"177","SJTU":"29","ECUST":"142","Vanderbilt":"401-450"},
+  {sub:"Classics & Ancient History","Liverpool":"51-150","Alberta":"51-150","NTHU":"51-150"},
+  {sub:"Communication & Media","Liverpool":"101-150","Georgia":"51-100","Alberta":"201-250","SJTU":"101-150"},
+  {sub:"Computer Science","Liverpool":"158","Alberta":"103","McMaster":"251-300","Georgia":"501-550","XJTU":"180","XJTLU":"751-850","NTHU":"134","SJTU":"30","Vanderbilt":"451-500","ECUST":"751-850"},
+  {sub:"Data Science & AI","Alberta":"101-200","NTHU":"101-200","SJTU":"23"},
+  {sub:"Dentistry","Alberta":"51-150","SJTU":"51-150"},
+  {sub:"Earth & Marine Sciences","Liverpool":"151-200","Alberta":"51-100","SJTU":"151-200"},
+  {sub:"Economics & Econometrics","Liverpool":"251-300","McMaster":"251-300","Vanderbilt":"201-250","Alberta":"201-250","Georgia":"351-400","XJTU":"351-400","XJTLU":"551-700","NTHU":"351-400","SJTU":"46","Sumy":"501-550"},
+  {sub:"Education","Vanderbilt":"21","Alberta":"73","McMaster":"101-150","Georgia":"91","NTHU":"351-400","SJTU":"101-150"},
+  {sub:"Engineering - Chemical","Alberta":"78","McMaster":"101-150","Georgia":"401-450","XJTU":"101-150","NTHU":"101-150","SJTU":"42","ECUST":"95","Vanderbilt":"401-450"},
+  {sub:"Engineering - Civil","Liverpool":"151-200","Alberta":"51-100","McMaster":"101-150","XJTU":"101-150","SJTU":"25"},
+  {sub:"Engineering - Electrical","Liverpool":"201-250","Alberta":"101","McMaster":"151-200","XJTU":"85","NTHU":"98","SJTU":"25","ECUST":"451-500"},
+  {sub:"Engineering - Mechanical","Liverpool":"151-200","Alberta":"141","McMaster":"125","XJTU":"62","NTHU":"151-200","SJTU":"18","ECUST":"351-400"},
+  {sub:"Engineering - Mineral","Alberta":"10","XJTU":"51-100"},
+  {sub:"English Language & Literature","Liverpool":"90","Alberta":"65","McMaster":"151-200","Georgia":"201-250","SJTU":"151-200","Vanderbilt":"301-350"},
+  {sub:"Environmental Sciences","Liverpool":"201-250","Alberta":"88","McMaster":"301-350","Georgia":"301-350","XJTU":"201-250","NTHU":"401-450","SJTU":"71","ECUST":"451-500","Vanderbilt":"501-550"},
+  {sub:"Geography","Liverpool":"101-150","McMaster":"151-200","Alberta":"151-200","Georgia":"201-250","SJTU":"51-100"},
+  {sub:"Geology","Liverpool":"151-200","Alberta":"51-100","SJTU":"151-200"},
+  {sub:"Geophysics","Liverpool":"151-200","Alberta":"51-100","SJTU":"151-200"},
+  {sub:"History","Liverpool":"151-200","Vanderbilt":"101-150"},
+  {sub:"Hospitality & Leisure","Alberta":"101-150","SJTU":"101-150"},
+  {sub:"Law","Liverpool":"101-150","XJTU":"301-350","Georgia":"301-350","NTHU":"201-250","SJTU":"52","Vanderbilt":"151-200","Alberta":"201-250"},
+  {sub:"Library & Info Mgmt","Liverpool":"51-100","McMaster":"51-100","SJTU":"51-100"},
+  {sub:"Linguistics","Liverpool":"201-250","Alberta":"76","McMaster":"201-250","NTHU":"151-200","SJTU":"77"},
+  {sub:"Marketing","Liverpool":"51-100","SJTU":"51-100"},
+  {sub:"Materials Science","Liverpool":"151-200","McMaster":"141","Alberta":"139","XJTU":"96","NTHU":"102","SJTU":"18","ECUST":"251-300","Vanderbilt":"401-550"},
+  {sub:"Mathematics","Liverpool":"251-300","Alberta":"102","McMaster":"201-250","Georgia":"501-600","XJTU":"151-200","NTHU":"201-250","SJTU":"27","ECUST":"451-500","Vanderbilt":"351-400"},
+  {sub:"Medicine","Liverpool":"78","Vanderbilt":"59","Alberta":"99","McMaster":"31","Georgia":"401-450","XJTU":"551-600","NTHU":"551-600","SJTU":"86","NIMHANS":"501-550"},
+  {sub:"Modern Languages","Liverpool":"101-150","McMaster":"251-300","Georgia":"251-300","NTHU":"101-150","SJTU":"92","Vanderbilt":"301-350","Alberta":"201-250"},
+  {sub:"Nursing","Liverpool":"101-150","Alberta":"9","McMaster":"24","Vanderbilt":"51-100","SJTU":"101-150"},
+  {sub:"Performing Arts","Alberta":"101-150"},
+  {sub:"Petroleum Engineering","Liverpool":"51-100","Alberta":"3","ECUST":"51-100"},
+  {sub:"Pharmacy & Pharmacology","Liverpool":"65","Alberta":"42","Vanderbilt":"61","McMaster":"101-150","Georgia":"351-400","XJTU":"251-300","SJTU":"81","ECUST":"351-400"},
+  {sub:"Philosophy","Vanderbilt":"101-150","SJTU":"101-150"},
+  {sub:"Physics & Astronomy","Liverpool":"147","McMaster":"201-250","XJTU":"151-200","NTHU":"103","SJTU":"36","ECUST":"551-600","Vanderbilt":"351-400","Alberta":"201-250"},
+  {sub:"Politics & Intl Studies","Liverpool":"251-300","Vanderbilt":"201-250","Alberta":"201-250","McMaster":"251-300","Georgia":"101-150","NTHU":"301-400","SJTU":"101-150"},
+  {sub:"Psychology","Liverpool":"101-150","McMaster":"101-150","Vanderbilt":"101-150","Alberta":"101-150","Georgia":"151-200","SJTU":"101-150"},
+  {sub:"Social Policy","Georgia":"40","SJTU":"51-100"},
+  {sub:"Sociology","Liverpool":"201-250","McMaster":"301-375","Vanderbilt":"151-200","Alberta":"201-250","Georgia":"301-375","NTHU":"251-300"},
+  {sub:"Sports-related Subjects","Liverpool":"101-150","Alberta":"7","McMaster":"25","Georgia":"51-100"},
+  {sub:"Statistics & Op. Research","Liverpool":"101-150","Alberta":"101-150","McMaster":"101-150","XJTU":"151-200","NTHU":"201-250","SJTU":"27"},
+  {sub:"Theology & Divinity","Vanderbilt":"38","Alberta":"51-100","McMaster":"101-150"},
+  {sub:"Veterinary Science","Liverpool":"11","Alberta":"51-100","Georgia":"30"},
+];
+
+const h2hData = {
+  'SJTU':      {shared:32,w:4, d:8, l:20},
+  'Alberta':   {shared:36,w:11,d:6, l:19},
+  'McMaster':  {shared:27,w:12,d:6, l:9},
+  'XJTU':      {shared:18,w:11,d:2, l:5},
+  'Vanderbilt':{shared:21,w:12,d:2, l:7},
+  'Georgia':   {shared:20,w:17,d:0, l:3},
+  'NTHU':      {shared:20,w:11,d:3, l:6},
+  'XJTLU':     {shared:2, w:2, d:0, l:0},
+  'ECUST':     {shared:11,w:10,d:1, l:0},
+  'Sumy':      {shared:1, w:1, d:0, l:0},
+  'NIMHANS':   {shared:1, w:1, d:0, l:0},
+};
+
+// ---- helpers ----
+function parseNum(v){
+  if(!v) return null;
+  v=String(v).trim();
+  let m=v.match(/^(\d+)-(\d+)$/); if(m) return parseInt(m[1]);
+  m=v.match(/^=?(\d+)$/); if(m) return parseInt(m[1]);
+  return null;
+}
+function cellClass(v, allVals, isLiv){
+  const n=parseNum(v);
+  if(!v||n===null) return isLiv?'c-liv-none':'c-none';
+  const nums=allVals.map(parseNum).filter(x=>x!==null);
+  const best=nums.length>1&&n===Math.min(...nums);
+  if(isLiv){
+    if(best) return 'c-liv-gold';
+    if(n<=50) return 'c-liv-t50';
+    if(n<=100) return 'c-liv';
+    return 'c-liv-low';
+  }
+  if(best) return 'c-gold';
+  if(n<=50) return 'c-t50';
+  if(n<=100) return 'c-t100';
+  return 'c-low';
+}
+
+// ---- OVERVIEW ----
+const rankedPartners = PARTNERS.filter(p=>p.subj>0);
+document.getElementById('partner-grid').innerHTML = PARTNERS.map(p=>{
+  const cardCls = p.isLiv ? 'pcard liv-card' : 'pcard';
+  const nameCls = p.isLiv ? 'pcard-name liv-name' : 'pcard-name';
+  const noData = p.subj === 0;
+  return `<div class="${cardCls}">
+    <div class="${nameCls}">${p.s}${p.isLiv?' ★':''}</div>
+    <div class="pcard-full">${p.full}${p.note?` · <em>${p.note}</em>`:''}</div>
+    ${noData ? '<div style="font-size:12px;color:#5f5e5a;font-style:italic">No subject-level QS entries</div>' :
+    `<div class="pcard-stats">
+      <div class="pstat"><div class="pstat-v ${p.top50>0?'gold':''}">${p.top50}</div><div class="pstat-l">Top 50</div></div>
+      <div class="pstat"><div class="pstat-v ${p.isLiv?'blue':''}">${p.top100}</div><div class="pstat-l">Top 100</div></div>
+      <div class="pstat"><div class="pstat-v">${p.top200}</div><div class="pstat-l">Top 200</div></div>
+      <div class="pstat"><div class="pstat-v" style="font-size:14px">${p.best?'#'+p.best:'—'}</div><div class="pstat-l">Best rank</div></div>
+    </div>`}
+  </div>`;
+}).join('');
+
+document.getElementById('overview-body').innerHTML = [...PARTNERS].sort((a,b)=>b.top100-a.top100).map(p=>{
+  const rc = p.isLiv ? 'style="background:#eff6ff22"' : '';
+  const bs = p.best&&p.best<=50?'background:#e1f5ee;color:#085041':p.best&&p.best<=100?'background:#e6f1fb55;color:#185fa5':'background:#f1efe8;color:#5f5e5a';
+  return`<tr ${rc}>
+    <td class="left" style="${p.isLiv?'font-weight:600;color:#1d4ed8':''}">${p.s}${p.isLiv?' ★':''}</td>
+    <td class="left" style="color:#5f5e5a;font-size:11px">${p.full}</td>
+    <td>${p.subj||'—'}</td>
+    <td style="${p.top10>0?'color:#ba7517;font-weight:500':'color:#5f5e5a'}">${p.top10||0}</td>
+    <td>${p.top50||0}</td>
+    <td style="${p.isLiv?'color:#1d4ed8;font-weight:600':''}">${p.top100||0}</td>
+    <td>${p.top200||0}</td>
+    <td>${p.best?`<span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500;${bs}">#${p.best}</span>`:'—'}</td>
+  </tr>`;
+}).join('');
+
+// ---- STRENGTHS & WEAKNESSES ----
+const swData = [];
+for(const row of matrixRaw){
+  const livN = parseNum(row.Liverpool);
+  const peerVals = SHORTS.filter(s=>s!=='Liverpool').map(s=>({s,n:parseNum(row[s])})).filter(x=>x.n!==null);
+  if(livN===null || peerVals.length===0) continue;
+  const ranked = [...peerVals].sort((a,b)=>a.n-b.n);
+  const pos = ranked.filter(x=>x.n<livN).length + 1;
+  const total = peerVals.length + 1;
+  swData.push({sub:row.sub, livRank:livN, livDisplay:row.Liverpool, pos, total, bestPeer:ranked[0]});
+}
+
+const strengths = swData.filter(d=>d.pos===1||d.livRank<=50).sort((a,b)=>a.livRank-b.livRank);
+const weaknesses = swData.filter(d=>d.pos===d.total&&d.total>=3).sort((a,b)=>b.livRank-a.livRank);
+
+document.getElementById('sw-strengths').innerHTML = strengths.length?strengths.map(d=>
+  `<div class="sw-item"><span>${d.sub}</span><span class="sw-rank s">#${d.livRank} (1st of ${d.total})</span></div>`
+).join(''):'<div style="font-size:12px;color:#5f5e5a;padding:6px 0">No subjects where Liverpool leads all partners</div>';
+
+document.getElementById('sw-weaknesses').innerHTML = weaknesses.length?weaknesses.map(d=>
+  `<div class="sw-item"><span>${d.sub}</span><span class="sw-rank w">#${d.livRank} (last of ${d.total})</span></div>`
+).join(''):'<div style="font-size:12px;color:#5f5e5a;padding:6px 0">No subjects where Liverpool trails all partners</div>';
+
+document.getElementById('sw-table').innerHTML = swData.sort((a,b)=>a.pos-b.pos||a.livRank-b.livRank).map(d=>{
+  const posStyle = d.pos===1?'color:#0f6e56;font-weight:500':d.pos===d.total?'color:#a32d2d;font-weight:500':'';
+  return`<tr>
+    <td class="left">${d.sub}</td>
+    <td class="c-liv">${d.livDisplay}</td>
+    <td>${d.total-1}</td>
+    <td style="${posStyle}">${d.pos} of ${d.total}</td>
+    <td style="color:#5f5e5a;font-size:11px">${d.bestPeer.s}</td>
+    <td style="font-weight:500">#${d.bestPeer.n}</td>
+  </tr>`;
+}).join('');
+
+// ---- MATRIX ----
+document.getElementById('matrix-head').innerHTML=`<tr>
+  <th class="left" style="min-width:190px">Subject</th>
+  ${SHORTS.map(s=>s==='Liverpool'?`<th class="liv-h">Liverpool</th>`:`<th>${s}</th>`).join('')}
+</tr>`;
+
+let matrixFilter='all';
+function renderMatrix(){
+  let rows=matrixRaw;
+  if(matrixFilter==='liv_ranked') rows=rows.filter(r=>r.Liverpool!=null);
+  if(matrixFilter==='liv_best') rows=rows.filter(r=>{
+    const l=parseNum(r.Liverpool); if(!l) return false;
+    const peers=SHORTS.filter(s=>s!=='Liverpool').map(s=>parseNum(r[s])).filter(x=>x);
+    return peers.length>0&&l<=Math.min(...peers);
+  });
+  if(matrixFilter==='partner_better') rows=rows.filter(r=>{
+    const l=parseNum(r.Liverpool); if(!l) return false;
+    const peers=SHORTS.filter(s=>s!=='Liverpool').map(s=>parseNum(r[s])).filter(x=>x);
+    return peers.some(p=>p<l);
+  });
+  document.getElementById('matrix-body').innerHTML=rows.map(r=>{
+    const allV=SHORTS.map(s=>r[s]);
+    return`<tr><td class="left">${r.sub}</td>${SHORTS.map(s=>{
+      const v=r[s];
+      const cls=cellClass(v,allV,s==='Liverpool');
+      return`<td class="${cls}">${v||'—'}</td>`;
+    }).join('')}</tr>`;
+  }).join('');
+}
+renderMatrix();
+function filterMatrix(f,el){
+  matrixFilter=f;
+  document.querySelectorAll('#filter-row .filter-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); renderMatrix();
+}
+
+// ---- H2H ----
+const h2hOrder=[...Object.entries(h2hData)].sort((a,b)=>(b[1].w-b[1].l)-(a[1].w-a[1].l));
+document.getElementById('h2h-grid').innerHTML=h2hOrder.map(([peer,d])=>{
+  const t=d.shared, wP=Math.round(d.w/t*100), dP=Math.round(d.d/t*100), lP=100-wP-dP;
+  const out=d.w>d.l?'✓ Liverpool ahead':d.w<d.l?`${peer} ahead`:'Even';
+  const outC=d.w>d.l?'#1d4ed8':d.w<d.l?'#993c1d':'#5f5e5a';
+  return`<div class="h2h-card">
+    <div style="font-size:12px;font-weight:500;display:flex;justify-content:space-between;align-items:center">
+      <span>vs ${peer}</span><span style="font-size:11px;color:${outC}">${out}</span>
+    </div>
+    <div class="h2h-bar">
+      ${wP>0?`<div class="h2h-w" style="width:${wP}%">${d.w}</div>`:''}
+      ${dP>0?`<div class="h2h-t" style="width:${dP}%">${d.d}</div>`:''}
+      ${lP>0?`<div class="h2h-l" style="width:${lP}%">${d.l}</div>`:''}
+    </div>
+    <div class="h2h-labels"><span style="color:#1d4ed8">Liverpool wins</span><span>${d.shared} shared</span><span style="color:#a32d2d">${peer} wins</span></div>
+  </div>`;
+}).join('');
+
+// ---- CHART ----
+function buildChart(){
+  if(window._chartBuilt)return; window._chartBuilt=true;
+  const chartData=[...PARTNERS].filter(p=>p.subj>0).sort((a,b)=>b.top100-a.top100);
+  new Chart(document.getElementById('main-chart'),{
+    type:'bar',
+    data:{
+      labels:chartData.map(p=>p.s),
+      datasets:[
+        {label:'Top 50', data:chartData.map(p=>p.top50),                backgroundColor:chartData.map(p=>p.isLiv?'#1d4ed8':'#ba7517'),borderWidth:0},
+        {label:'51-100', data:chartData.map(p=>p.top100-p.top50),        backgroundColor:chartData.map(p=>p.isLiv?'#3b82f6':'#378add'),borderWidth:0},
+        {label:'101-200',data:chartData.map(p=>p.top200-p.top100),       backgroundColor:chartData.map(p=>p.isLiv?'#93c5fd':'#b5d4f4'),borderWidth:0},
+        {label:'201+',   data:chartData.map(p=>p.subj-p.top200),         backgroundColor:chartData.map(p=>p.isLiv?'#dbeafe':'#d3d1c7'),borderWidth:0},
+      ]
+    },
+    options:{
+      indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      scales:{x:{stacked:true,max:45},y:{stacked:true,ticks:{font:{size:12}}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{title:ctx=>{
+        const p=chartData[ctx[0].dataIndex];return p.full||p.s;
+      }}}}
+    }
+  });
+}
+
+// ---- TABS ----
+function show(name){
+  ['overview','strengths','matrix','h2h','chart'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'block':'none';
+  });
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active',['overview','strengths','matrix','h2h','chart'][i]===name);
+  });
+  if(name==='chart') setTimeout(buildChart,50);
+}
+</script>
+</body>
+</html>
